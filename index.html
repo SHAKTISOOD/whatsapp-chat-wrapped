@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Chat Wrapped: free, private chat analyzer</title>
+<meta name="description" content="Free WhatsApp chat analyzer that turns an exported chat into a Wrapped-style recap: top texters, emojis, reply times, awards and a friendship map. No upload, no sign-up.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<link rel="canonical" href="https://shaktisood.github.io/whatsapp-chat-wrapped/">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#04110b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Chat Wrapped"><meta property="og:title" content="WhatsApp Chat Wrapped: free, private chat analyzer"><meta property="og:description" content="Free WhatsApp chat analyzer that turns an exported chat into a Wrapped-style recap: top texters, emojis, reply times, awards and a friendship map. No upload, no sign-up."><meta property="og:url" content="https://shaktisood.github.io/whatsapp-chat-wrapped/">
+<meta property="og:image" content="https://shaktisood.github.io/whatsapp-chat-wrapped/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Chat Wrapped recap cards"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Chat Wrapped", "url": "https://shaktisood.github.io/whatsapp-chat-wrapped/", "description": "Free WhatsApp chat analyzer that turns an exported chat into a Wrapped-style recap: top texters, emojis, reply times, awards and a friendship map. No upload, no sign-up.", "applicationCategory": "EntertainmentApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": ["en", "hi"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "author": {"@type": "Person", "name": "Shakti Sood", "url": "https://github.com/SHAKTISOOD"}}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#04110b;--card:#0c2017;--line:#1d3b2c;--ink:#f0fff6;--dim:#a3c4b2;--g:#3df08a;--gold:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(900px 520px at 85% -5%,#0f6b3f,transparent 70%),radial-gradient(700px 500px at -10% 75%,#0a4a2c,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.5 "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:800}h2{font-size:clamp(26px,4vw,36px);line-height:1.1;font-weight:800}h3{font-size:18px;font-weight:800}
+.dim{color:var(--dim)}small{font-size:14px;color:var(--dim)}
+button,select,.btn{font:600 16px "Plus Jakarta Sans","Noto Sans Devanagari",system-ui,sans-serif;min-height:46px;border-radius:99px;border:1px solid #37664d;background:#0c2017;color:var(--ink);padding:10px 20px;cursor:pointer}
+.main{background:linear-gradient(#5dfaa0,#2bd873);color:#032012;border:0;font-weight:800}
+:focus-visible,.drop:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+main{max-width:1120px;margin:auto;padding:0 max(16px,3vw) 120px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(16px,2.5vw,26px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body><main>
+<style>
+header{display:flex;align-items:center;gap:12px;padding:18px 0;font-weight:800;font-size:19px}header svg{width:44px}header i{color:var(--g)}
+header>span{white-space:nowrap}header select{padding-inline:14px 8px}@media(max-width:480px){header label .dim{display:none}}
+header label{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+</style>
+<header>
+<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#17a95a"/><path d="M10 17a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H20l-8 6v-7a6 6 0 0 1-2-5z" fill="#f0fff6"/><path d="M17 29v-5M24 29V17M31 29v-9" stroke="#0a7a3f" stroke-width="4" stroke-linecap="round"/></svg>
+<span>Chat <i>Wrapped</i></span>
+<label id="yearBox"><span class="dim">Period</span><select id="year" aria-label="Period"></select></label>
+</header>
+
+<section id="v-home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(24px,5vw,64px);align-items:center}
+.lead{display:grid;gap:18px}.drop{display:grid;gap:12px;border:2px dashed #37905f;border-radius:24px;padding:20px;background:#08190fcc}.drop.over{background:#12502f}
+.drop input,.hid{position:absolute;opacity:0;width:1px;height:1px}.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center}
+#err,#rerr{color:#ffb4a4;font-weight:600}#cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;scroll-behavior:smooth}
+#cards canvas{flex:0 0 100%;width:100%;aspect-ratio:9/16;scroll-snap-align:center;border-radius:32px;display:block}
+.stage{max-width:clamp(270px,calc((100vh - 330px)*.5625),390px);width:100%;margin:auto}.ctl{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+.seg{display:inline-flex;border:1px solid #37664d;border-radius:99px;padding:3px}.seg button{border:0;min-height:44px;background:none}.seg [aria-pressed=true]{background:var(--g);color:#032012}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--g)}
+#shot,#clip{width:100%;border-radius:20px}
+@media(max-width:680px){.hero{grid-template-columns:minmax(0,1fr)}.stage{max-width:340px}}
+</style>
+<div class="hero"><div class="lead">
+<h1>Your WhatsApp chat, wrapped</h1>
+<p class="dim">A free, private WhatsApp chat analyzer. See who talks most, who replies slowest and what your group really runs on.</p>
+<div class="drop" id="drop"><label class="btn main">Choose chat export<input type="file" id="file" accept=".txt,.zip,text/plain,application/zip"></label>
+<small>.txt or .zip from WhatsApp. It is read in this page and not uploaded.</small><p id="err" role="alert" hidden></p></div>
+<p id="status" role="status"></p>
+<div class="row"><div class="seg" role="group" aria-label="Tone"><button id="roast" aria-pressed="true">Roast</button><button id="sweet" aria-pressed="false">Sweet</button></div>
+<select id="lang" aria-label="Card language"><option value="en">English</option><option value="hing">Hinglish</option><option value="hi">हिन्दी</option></select>
+<label class="check"><input type="checkbox" id="anon">Hide names</label></div>
+</div>
+<div class="stage"><div id="cards" tabindex="0" aria-label="Recap cards"></div>
+<div class="ctl"><button id="prev" aria-label="Previous card">←</button><span id="pos" class="dim"></span><button id="next" aria-label="Next card">→</button></div>
+<div class="ctl"><button class="main" id="save" style="flex:1">Save card</button><button id="copy" style="flex:1">Copy recap</button></div>
+<div class="ctl"><button id="film" style="flex:1">Make video</button></div>
+<p id="note" role="status" class="dim" style="margin-top:8px"></p><img id="shot" alt="Your recap card" hidden><video id="clip" controls playsinline hidden></video></div></div>
+<section id="about">
+<style>
+#about{margin-top:72px;display:grid;gap:44px}#about h2{margin-bottom:14px}#about p,#about li{max-width:68ch}#about a{color:var(--g)}#about li{margin:8px 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px 28px}.feat p{color:var(--dim);margin-top:4px}
+#about details{border-top:1px solid var(--line);padding:14px 0}#about summary{font-weight:800;cursor:pointer;min-height:32px}#about details p{margin-top:8px;color:var(--dim)}
+</style>
+<div><h2>What the WhatsApp chat analyzer shows</h2><div class="feat">
+<div><h3>Who texts the most</h3><p>Messages, words, emojis and usual reply time for every member.</p></div>
+<div><h3>When the chat is awake</h3><p>Busiest days, late-night hours, longest streak and longest silence.</p></div>
+<div><h3>Friendship map</h3><p>A picture of who talks to whom, with thicker lines for closer pairs.</p></div>
+<div><h3>Report cards and awards</h3><p>Funny or sweet remarks in English, Hinglish or Hindi.</p></div>
+<div><h3>Guess Who quiz</h3><p>Real lines from your chat. Your friends guess who sent them.</p></div>
+<div><h3>Cards and video</h3><p>Save status-sized images or a short video to share with the group.</p></div></div></div>
+<div><h2>How to make your WhatsApp Wrapped</h2><ol><li>Open a chat in WhatsApp and choose Export chat, then Without media.</li><li>Save the .txt or .zip file.</li><li>Choose that file at the top of this page. Your recap appears straight away.</li></ol><p>Need help with the first step? Read <a href="how-to-export-whatsapp-chat.html">how to export a WhatsApp chat on Android and iPhone</a>.</p></div>
+<div><h2>Questions</h2>
+<details open><summary>Is my chat uploaded anywhere?</summary><p>No. The file is read by code running in your browser, and the page's security policy blocks it from sending data to any server. Reloading the page clears the chat.</p></details>
+<details><summary>Does WhatsApp have an official Wrapped?</summary><p>This is an independent project and is not made or endorsed by WhatsApp. It works from the chat file that WhatsApp lets you export.</p></details>
+<details><summary>Can I use it for a chat with one person?</summary><p>Yes. It works for two-person chats and for groups.</p></details>
+<details><summary>Can it cover more than one year?</summary><p>Yes. It covers everything in the export by default, and you can switch to one year or the last 30 days.</p></details>
+<details><summary>Is it free?</summary><p>Yes, with no account. The <a href="https://github.com/SHAKTISOOD/whatsapp-chat-wrapped">source code is on GitHub</a>.</p></details></div>
+</section>
+</section>
+
+<section id="v-analytics" hidden>
+<style>
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}.wide{grid-column:1/-1}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.kpi b{display:block;font-size:clamp(26px,4vw,40px);line-height:1.1}
+#months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(2px,.8vw,12px);height:210px;margin-top:16px}#months div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;color:var(--dim)}#months i{display:block;background:linear-gradient(#5dfaa0,#138a4b);border-radius:6px 6px 2px 2px;min-height:2px}#months .top i{background:var(--gold)}
+#heat{display:grid;grid-template-columns:34px repeat(24,minmax(0,1fr));gap:2px;margin-top:14px;font-size:13px;color:var(--dim)}#heat i{aspect-ratio:1;border-radius:3px}#heat span{white-space:nowrap}
+.bars{display:grid;gap:10px;margin-top:14px}.bars div{display:grid;grid-template-columns:minmax(0,7em) 1fr auto;gap:10px;align-items:center}.bars i{height:12px;border-radius:9px;background:var(--g);display:block}.bars span{overflow-wrap:anywhere}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}#heat{gap:1px}}
+#jok{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:16px}#jok b{display:block;font-size:26px;color:var(--gold);overflow-wrap:anywhere}
+</style>
+<h2 id="aTitle"></h2><div class="grid">
+<div class="panel wide kpi" id="kpi"></div>
+<div class="panel wide"><h3 id="mTitle"></h3><div id="months"></div></div>
+<div class="panel wide"><h3>When the chat is awake</h3><div id="heat"></div></div>
+<div class="panel"><h3>Most used emojis</h3><div class="bars" id="emo"></div></div>
+<div class="panel"><h3>Words you keep saying</h3><div class="bars" id="wrd"></div></div>
+<div class="panel wide"><h3>Inside jokes</h3><small>Words that took over for one month, then faded</small><div id="jok"></div></div></div>
+</section>
+
+<section id="v-members" hidden>
+<style>
+#v-members h2{margin-top:36px}#v-members .who2 h2{margin-top:4px;font-size:clamp(34px,6vw,54px);color:var(--gold);overflow-wrap:anywhere}
+.who2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:24px;align-items:center;padding-top:10px}#web{width:100%;aspect-ratio:1;display:block}
+#rep{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;margin-top:20px}#rep .top{display:flex;justify-content:space-between;align-items:center;gap:10px}#rep .top b{font-size:20px;overflow-wrap:anywhere}#rep .top strong{font-size:34px;color:var(--g);line-height:1}#rep .bars div{grid-template-columns:5.2em 1fr 2em}#rep .bars u{background:#1d3b2c;border-radius:9px;height:10px;display:block}#rep .bars i{height:10px}#rep p{margin-top:14px;font-style:normal}
+#aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin:20px 0 32px}#aw h3{color:var(--gold);margin-bottom:8px}#aw b{font-size:22px;display:block;overflow-wrap:anywhere}
+#ppl{display:grid;gap:12px;margin-top:16px}#ppl .panel{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#032012;background:var(--g);grid-row:span 2}#ppl .panel:first-child .av{background:var(--gold)}#ppl b{overflow-wrap:anywhere}#ppl small{grid-column:2/-1}
+</style>
+<div class="who2"><div><p class="dim" id="tyHead"></p><h2 id="tyName"></h2><p id="tyWhy" style="margin-top:12px"></p></div>
+<div class="panel"><h3>Friendship map</h3><small>Thicker line, more back-and-forth</small><canvas id="web" role="img"></canvas><p id="webTop"></p></div></div>
+<h2>Report cards</h2><div id="rep"></div><h2>Awards night</h2><div id="aw"></div><h2>Everyone, ranked</h2><div id="ppl"></div>
+</section>
+
+<section id="v-play" hidden>
+<style>
+.play{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;align-items:start}#quiz{min-height:360px;display:grid;gap:14px;align-content:start}
+#quiz blockquote{margin:0;background:#17502f;border-radius:6px 22px 22px 22px;padding:16px 18px;font-size:19px;font-weight:600;overflow-wrap:anywhere;white-space:pre-line}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opts button{border-radius:16px;overflow-wrap:anywhere;opacity:1;color:var(--ink)}.opts .yes{background:var(--g);color:#032012}.opts .no{background:#7a2636}
+#pred{display:grid;gap:16px;margin-top:14px}#pred b{display:block;font-size:18px;overflow-wrap:anywhere}
+#bat{display:grid;gap:12px;margin-top:16px}#bat div{display:grid;grid-template-columns:1fr minmax(0,9em) 1fr;gap:10px;align-items:center;text-align:center;border-top:1px solid var(--line);padding-top:12px}#bat div>:first-child{text-align:left}#bat div>:last-child{text-align:right}#bat b{font-size:20px;overflow-wrap:anywhere}#bat .w{color:var(--gold)}
+@media(max-width:680px){.play{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h2>Play with your group</h2><div class="play">
+<div class="panel" id="quiz" aria-live="polite"></div>
+<div class="panel"><h3>Predictions</h3><small>Playful guesses from past patterns</small><div id="pred"></div></div>
+<div class="panel wide"><h3>Chat battle</h3><p class="dim" id="batSub"></p><div id="bat"></div>
+<div class="row" style="margin-top:18px"><label class="btn main">Choose a rival chat<input type="file" id="rival" accept=".txt,.zip,text/plain,application/zip" class="hid"></label></div><p id="rerr" role="alert" hidden></p></div></div>
+</section>
+
+<section id="v-privacy" hidden>
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:20px}.two li{margin:10px 0}.two ul,.two ol{padding-left:22px;margin:10px 0 0}</style>
+<h2>Your chat stays with you</h2><div class="two">
+<div class="panel"><h3>What happens to the file</h3><ul><li>Code in this page reads it. It is not sent to a server.</li><li>Nothing is saved. Close or reload the page and the chat is gone.</li><li>Cards show names unless you turn on Hide names. Ask your group before posting one publicly.</li></ul></div>
+<div class="panel"><h3>Export a chat</h3><ol><li>Open the chat in WhatsApp and tap its name or the menu.</li><li>Choose Export chat. On Android it may be under More.</li><li>Pick Without media and save the file.</li><li>Come back here and choose that file.</li></ol></div>
+<div class="panel"><h3>How it counts</h3><ul><li>A new conversation starts after six quiet hours.</li><li>Reply time is the middle value of gaps between one person and the next, up to six hours.</li><li>The friendship map counts who speaks right after whom, because exports leave out quoted replies.</li><li>Report cards: speed falls as reply time grows, humour is how often others laugh within ten minutes, planning is messages about plans, loyalty is days present. Humour and planning are marked against the best in the group.</li><li>Group types and predictions are for fun.</li><li>Late night means midnight to 5 am.</li><li>Exports do not record screen time, so there is no time-spent figure.</li></ul></div>
+<div class="panel"><h3>About</h3><p class="dim" style="margin-top:10px">An independent project. Not affiliated with or endorsed by WhatsApp.</p></div></div>
+</section>
+</main>
+<style>
+nav{position:fixed;inset:auto 0 0;background:#06170ff5;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,2vw) calc(8px + env(safe-area-inset-bottom,0px))}
+nav a{flex:0 1 150px;min-height:48px;display:grid;place-items:center;color:var(--dim);text-decoration:none;font-weight:600;font-size:14px;border-radius:16px}nav a[aria-current]{background:#12502f;color:#fff}
+</style>
+<nav aria-label="Views"><a href="#home">Recap</a><a href="#analytics">Analytics</a><a href="#members">Members</a><a href="#play">Play</a><a href="#privacy">Privacy</a></nav>
+<script src="core.js"></script>
+<script src="text.js"></script>
+<script src="app.js"></script></body></html>
