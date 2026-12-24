@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://whatsapp-chat-wrapped-ten.vercel.app/sitemap.xml

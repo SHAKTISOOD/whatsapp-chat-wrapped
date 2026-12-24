@@ -2,7 +2,7 @@
 
 A free WhatsApp chat analyzer that turns an exported chat into a Wrapped-style recap. The chat is read in the browser and never uploaded.
 
-**Try it:** https://shaktisood.github.io/whatsapp-chat-wrapped/
+**Try it:** https://whatsapp-chat-wrapped-ten.vercel.app/
 
 ![Chat Wrapped recap cards](og.png)
 
